@@ -2,7 +2,7 @@
 
 《人工智能在学习环境中的应用与实践》（407P1122）16 周课程的产出仓库。每周一个目录，代码可直接运行；运行记录、验收单、反思一并留档，作为学习过程证据。
 
-当前版本：**W8 阶段项目一 · 学科智能问答助手 v1.0** —— 标签 [`v1.0`](https://github.com/huanlingphantom/ai-portfolio/releases/tag/v1.0) ｜ [Release 说明](https://github.com/huanlingphantom/ai-portfolio/releases/tag/v1.0)
+当前进度：**W10 · MCP 与工具生态**（阶段项目一 v1.0 仍是最新发布版：标签 [`v1.0`](https://github.com/huanlingphantom/ai-portfolio/releases/tag/v1.0) ｜ [Release 说明](https://github.com/huanlingphantom/ai-portfolio/releases/tag/v1.0)）
 
 ## 目录
 
@@ -21,6 +21,8 @@
 | `week11_智能体/` | W11 预习 | `planner_agent.py`（Plan-then-Execute，4 步备课）+ 本地/云端试跑记录 |
 | `data/` | — | 学科语料：等级标准节选（词汇/汉字/语法量化指标）、生词表、课文《愚公移山》 |
 | `weekpath.py` | — | 跨周模块导入 / 数据路径 / `.env` 加载的统一入口 |
+| `setup_check.py` | — | 环境自检（Python / Git / Ollama / 依赖包 / `.env` / 数据 / 网络，零第三方依赖） |
+| `requirements.txt` | — | 全量依赖清单（按周装当周那几行即可） |
 | `.env.example` | — | 密钥与本地模型的占位模板（复制成 `.env` 使用，`.env` 不入库） |
 
 ## 怎么跑
@@ -28,8 +30,11 @@
 先从仓库根目录装依赖，再进对应周目录运行；跨周 import 依赖根目录的 `weekpath.py`，**不要在根目录直接跑周脚本**。
 
 ```bash
-# 0) 依赖（按需，W1–W3 无第三方依赖）
-pip install -r week8/requirements.txt
+# 0) 环境自检（零依赖，先跑这个；缺什么按提示装）
+python setup_check.py
+
+# 0.5) 依赖（按需，W1–W3 无第三方依赖）
+pip install -r requirements.txt
 
 # W8：学科智能问答助手 v1.0（需先装 Ollama 并 pull 模型，详见 week8/README.md）
 cd week8
@@ -62,7 +67,7 @@ python week3/vocab_tool.py
 - W5–W6：Ollama（Windows 安装包）+ `openai`、`requests`、`python-dotenv`
 - W7–W8：`langchain-community`、`langchain-chroma`、`langchain-ollama`、`langchain-text-splitters`、`chromadb`，以及 `ollama pull nomic-embed-text`（274 MB）
 - W9：`openai`、`python-dotenv`（手写版无额外依赖）；加分选做另需 `smolagents==1.26.0`
-- 完整清单见各周 `requirements.txt`（W8 的在 `week8/requirements.txt`）
+- 完整清单见根目录 `requirements.txt`（按周装即可；W8 另有自包含的 `week8/requirements.txt`）。`python setup_check.py` 会告知本周还缺哪个包。
 
 ## 约定
 
