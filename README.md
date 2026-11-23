@@ -17,7 +17,8 @@
 | `week7/` | W7 | RAG 知识库问答：加载→分块→向量化→检索→生成；幻觉对照表、离场验收单 |
 | **`week8/`** | **W8** | **阶段项目一 v1.0：`assistant_v1.py`（粘合层 + `use_rag` 开关）、四段式 README、三问十二次实测、5 行映射表、互评表** |
 | `week9/` | W9 | 手写工具调用循环（`tool_agent.py`：4 个工具 + 四道防线）、5 条调用轨迹、离场验收单、课后作业（失败案例会诊 + 课文难度评估）、W10 预习（Function Calling / MCP / 普通 API 三者辨析）；加分选做：smolagents 版 `smolagents_demo.py` + 5 行映射表与反思 |
-| `week10/` | W10 | MCP 预习：`mcp 2.3.0` 安装与两版导入验证、`hsk_mcp_server.py` 启动 + 客户端握手（initialize / tools/list / tools/call）、三者辨析三句话、W11 planner 试跑记录 |
+| **`week10_MCP/`** | **W10** | **MCP 与工具生态：`hsk_mcp_server.py`（3 个工具）+ `demo_client.py` 最小客户端、`mcp_practice.md`（配置记录 / 调用证据 / 三者辨析）、M1 会话协议草案、预习记录** |
+| `week11_智能体/` | W11 预习 | `planner_agent.py`（Plan-then-Execute，4 步备课）+ 本地/云端试跑记录 |
 | `data/` | — | 学科语料：等级标准节选（词汇/汉字/语法量化指标）、生词表、课文《愚公移山》 |
 | `weekpath.py` | — | 跨周模块导入 / 数据路径 / `.env` 加载的统一入口 |
 | `.env.example` | — | 密钥与本地模型的占位模板（复制成 `.env` 使用，`.env` 不入库） |
