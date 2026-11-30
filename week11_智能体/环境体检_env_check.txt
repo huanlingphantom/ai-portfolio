@@ -1,0 +1,70 @@
+==================================================================
+华文小助手 · 个人机部署体检报告（阶段 A 预习）
+==================================================================
+当前解释器：C:\Users\huanl\.workbuddy\binaries\python\envs\default\Scripts\python.exe
+当前版本：3.13.14
+环境类型：系统解释器（注意：VS Code 若选了另一个解释器，包可能不在这个环境）
+------------------------------------------------------------------
+
+[OK]  Python                               3.13.14
+[OK]  pip                                  可用
+[XX]  Git                                  未找到
+        -> 处理：安装 Git：https://git-scm.com/download/win
+[OK]  编辑器（可选）                              VS Code 已安装
+[OK]  包 openai（W4+）                        已安装
+[OK]  包 dotenv（W4+）                        已安装
+[OK]  包 requests（W5+）                      已安装
+[OK]  包 ollama（W5+）                        已安装
+[!!]  包 langchain（W7+）                     未安装（该周前 pip install langchain）
+        -> 处理：pip install langchain
+[OK]  包 chromadb（W7+）                      已安装
+[OK]  包 mcp（W10）                           已安装
+[!!]  包 fastapi（阶段A）                       未安装（该周前 pip install fastapi）
+        -> 处理：pip install fastapi
+[OK]  包 uvicorn（阶段A）                       已安装
+[OK]  包 websockets（阶段A）                    已安装
+[!!]  包 streamlit（W15）                     未安装（该周前 pip install streamlit）
+        -> 处理：pip install streamlit
+[OK]  .env 文件                              已存在，检测到 4 个有效变量
+[OK]  文件 weekpath.py                       存在
+[OK]  文件 requirements.txt                  存在
+[OK]  文件 .env.example                      存在
+[OK]  文件 .gitignore                        存在
+[XX]  文件 week09_工具调用/tool_agent.py         缺失
+[OK]  物理内存                                 15.7 GB —— 可跑小模型，建议 1.5B 以下
+[OK]  可用磁盘                                 18.6 GB
+[OK]  显卡                                   Intel(R) Iris(R) Xe Graphics（集成显卡）
+[OK]  麦克风                                  已检测到声音设备
+[OK]  扬声器                                  可用
+[!!]  浏览器麦克风权限                             需在浏览器弹窗里允许；注意：非 localhost 的 http 页面无法获取麦克风，必须用 https（阶段 D 的隧道正好提供 https）
+[OK]  端口 8000（阶段A 会话服务）                    空闲
+[OK]  端口 8501（Streamlit）                   空闲
+[!!]  端口 11434（Ollama）                     已被占用
+        -> 处理：换端口启动，或关掉占用它的程序
+[OK]  Ollama                               已安装
+[OK]  Ollama 服务                            运行中，已装模型 3 个
+[OK]  出网 api.deepseek.com                  可达
+[OK]  出网 token-plan.maas.qianwenaiapi.com  可达
+[OK]  出网 github.com                        可达
+[OK]  出网 gitee.com                         可达
+
+------------------------------------------------------------------
+通过 29 项 / 警告 5 项 / 缺失 2 项
+必须先解决（缺失项）：
+   - Git
+   - 文件 week09_工具调用/tool_agent.py
+------------------------------------------------------------------
+
+==================================================================
+你的机器现在能稳定做到：
+   · 阶段A Web 对话界面：可以（L0/L1 都要用）
+   · 阶段B 2D 形象（口型+表情）：可以（纯 CPU，无需显卡）
+   · 阶段B 视频数字人：本地不可行，走云 GPU 或教师演示端（不影响评分）
+   · 阶段C 语音输入输出：可以（已检测到声音设备）
+   · 阶段D 多端同步：可以（你的电脑即服务端，用隧道让手机连上）
+配置路径：B 路径（与课程既有的 A/B/C 分档一致）
+==================================================================
+
+提示：本脚本不显示任何密钥内容。需要帮助就把本段输出截图发给老师。
+
+按回车键退出...

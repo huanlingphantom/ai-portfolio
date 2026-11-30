@@ -2,7 +2,7 @@
 
 《人工智能在学习环境中的应用与实践》（407P1122）16 周课程的产出仓库。每周一个目录，代码可直接运行；运行记录、验收单、反思一并留档，作为学习过程证据。
 
-当前进度：**W10 · MCP 与工具生态**（阶段项目一 v1.0 仍是最新发布版：标签 [`v1.0`](https://github.com/huanlingphantom/ai-portfolio/releases/tag/v1.0) ｜ [Release 说明](https://github.com/huanlingphantom/ai-portfolio/releases/tag/v1.0)）
+当前进度：**W11 · 智能体架构与安全**（阶段项目一 v1.0 仍是最新发布版：标签 [`v1.0`](https://github.com/huanlingphantom/ai-portfolio/releases/tag/v1.0) ｜ [Release 说明](https://github.com/huanlingphantom/ai-portfolio/releases/tag/v1.0)）
 
 ## 目录
 
@@ -18,7 +18,8 @@
 | **`week8/`** | **W8** | **阶段项目一 v1.0：`assistant_v1.py`（粘合层 + `use_rag` 开关）、四段式 README、三问十二次实测、5 行映射表、互评表** |
 | `week9/` | W9 | 手写工具调用循环（`tool_agent.py`：4 个工具 + 四道防线）、5 条调用轨迹、离场验收单、课后作业（失败案例会诊 + 课文难度评估）、W10 预习（Function Calling / MCP / 普通 API 三者辨析）；加分选做：smolagents 版 `smolagents_demo.py` + 5 行映射表与反思 |
 | **`week10_MCP/`** | **W10** | **MCP 与工具生态：`hsk_mcp_server.py`（3 个工具）+ `demo_client.py` 最小客户端、`mcp_practice.md`（配置记录 / 调用证据 / 三者辨析）、M1 会话协议草案、预习记录** |
-| `week11_智能体/` | W11 预习 | `planner_agent.py`（Plan-then-Execute，4 步备课）+ 本地/云端试跑记录 |
+| **`week11_智能体/`** | **W11** | **Plan-then-Execute 备课智能体：`planner_agent.py`（4 步 + `[待人工确认]` + 注入防护）、`注入实验记录.md`（基线/劫持现场/4 条防护/消毒验证）、四份实验日志、预习记录** |
+| `week12_低代码/` | W12 预习 | `system_prompt.md`（可直接粘进 Coze / Dify 的学科助教提示词 + 选型反思模板） |
 | `data/` | — | 学科语料：等级标准节选（词汇/汉字/语法量化指标）、生词表、课文《愚公移山》 |
 | `weekpath.py` | — | 跨周模块导入 / 数据路径 / `.env` 加载的统一入口 |
 | `setup_check.py` | — | 环境自检（Python / Git / Ollama / 依赖包 / `.env` / 数据 / 网络，零第三方依赖） |
@@ -44,6 +45,9 @@ python assistant_v1.py                  # 三问三答演示（默认本地引�
 python week9/tool_agent.py "帮我算一下 35*24 等于多少"
 python week9/tool_agent.py "这段课文对 HSK4 的学生难不难？北山有位叫愚公的老人，快九十岁了……"
 python week9/trace_demo.py             # 重跑 4 个案例，生成 轨迹记录.json
+
+# W11：多步备课智能体（--cloud 走云端，本地优先则不加；--no-guard 复现无防护状态）
+python week11_智能体/planner_agent.py --cloud
 
 # W9 加分：smolagents 版（先 pip install "smolagents==1.26.0"）
 python week9/smolagents_demo.py
