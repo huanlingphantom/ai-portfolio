@@ -2,7 +2,7 @@
 
 《人工智能在学习环境中的应用与实践》（407P1122）16 周课程的产出仓库。每周一个目录，代码可直接运行；运行记录、验收单、反思一并留档，作为学习过程证据。
 
-当前进度：**W11 · 智能体架构与安全**（阶段项目一 v1.0 仍是最新发布版：标签 [`v1.0`](https://github.com/huanlingphantom/ai-portfolio/releases/tag/v1.0) ｜ [Release 说明](https://github.com/huanlingphantom/ai-portfolio/releases/tag/v1.0)）
+当前进度：**W12 · 低代码编排与阶段项目二**（阶段项目一 v1.0 仍是最新发布版：标签 [`v1.0`](https://github.com/huanlingphantom/ai-portfolio/releases/tag/v1.0) ｜ [Release 说明](https://github.com/huanlingphantom/ai-portfolio/releases/tag/v1.0)）
 
 ## 目录
 
@@ -19,7 +19,7 @@
 | `week9/` | W9 | 手写工具调用循环（`tool_agent.py`：4 个工具 + 四道防线）、5 条调用轨迹、离场验收单、课后作业（失败案例会诊 + 课文难度评估）、W10 预习（Function Calling / MCP / 普通 API 三者辨析）；加分选做：smolagents 版 `smolagents_demo.py` + 5 行映射表与反思 |
 | **`week10_MCP/`** | **W10** | **MCP 与工具生态：`hsk_mcp_server.py`（3 个工具）+ `demo_client.py` 最小客户端、`mcp_practice.md`（配置记录 / 调用证据 / 三者辨析）、M1 会话协议草案、预习记录** |
 | **`week11_智能体/`** | **W11** | **Plan-then-Execute 备课智能体：`planner_agent.py`（4 步 + 计划审阅 + `[待人工确认]` + 注入防护）、`注入实验记录.md`（基线/劫持现场/4 条防护/消毒验证）、`备课单_愚公移山.md`、`课后作业2_计划审阅.md`、五份实验日志、预习记录；**作业 4：`开源贡献记录.md` + `probe_tool_docstring.py`（smolagents `@tool` docstring 截断的独立复现与修复验证）** |
-| `week12_低代码/` | W12 预习 | `system_prompt.md`（可直接粘进 Coze / Dify 的学科助教提示词 + 选型反思模板）、`Coze搭建步骤.md`（含试跑作文样本） |
+| **`week12_低代码/`** | **W12** | **阶段项目二 · 学科教学智能体（作文批改）：`system_prompt.md`（三段式 + 例句 + 需教师复核 + 情绪标签，平台与代码通用）、`Coze搭建步骤.md`（五步操作清单 + 100 字人设压缩版 + 常见坑）、`测试语料与预期.md`（三篇作文分别触发鼓励/讲解/纠错）、`选型反思.md`（三维度打分 + 300 字正文 + 停服迁移方案）** |
 | `data/` | — | 学科语料：等级标准节选（词汇/汉字/语法量化指标）、生词表、课文《愚公移山》 |
 | `weekpath.py` | — | 跨周模块导入 / 数据路径 / `.env` 加载的统一入口 |
 | `setup_check.py` | — | 环境自检（Python / Git / Ollama / 依赖包 / `.env` / 数据 / 网络，零第三方依赖） |
