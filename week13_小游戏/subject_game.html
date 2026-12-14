@@ -6,47 +6,119 @@
 <style>
   body{font-family:"Microsoft YaHei",sans-serif;text-align:center;background:#f7f3e9;color:#333}
   h1{color:#8a5a2b}
-  #box{font-size:2em;margin:.6em;letter-spacing:.2em}
+  /* [改动1·样式] 成语改成卡片式展示：白底 + 描边 + 圆角 + 内边距
+     原第 9 行只有 font-size / margin / letter-spacing，没有视觉边界 */
+  #box{display:inline-block;font-size:2em;margin:.6em;letter-spacing:.2em;
+       padding:.15em .5em;background:#fff;border:2px solid #d9c8a9;border-radius:10px}
   input{padding:.5em;font-size:1em;width:14em}
   button{padding:.5em 1.2em;font-size:1em;background:#8a5a2b;color:#fff;border:none;border-radius:4px;cursor:pointer}
   #tip{margin-top:1em;height:1.5em;font-weight:bold}
   #score{color:#666}
+  /* [改动2·样式] 新增形象区样式：表情图 56px + 白底圆角气泡 */
+  #avatar{display:flex;align-items:center;justify-content:center;gap:.6em;margin:.6em 0}
+  #face{width:56px;height:56px}
+  #bubble{max-width:18em;text-align:left;background:#fff;border:1px solid #e0d6c2;
+          border-radius:10px;padding:.5em .8em;font-size:.95em;line-height:1.5}
 </style>
 </head>
 <body>
 <h1>成语接龙 · 华文小助手</h1>
 <div id="box">愚公移山</div>
+
+<!-- [改动3·结构] 新增形象区：一张表情图 + 一个对话气泡（骨架里没有这一块）
+     放在成语与输入框之间，玩家一眼能看到「谁在跟我说话」 -->
+<div id="avatar">
+  <img id="face" src="faces/explain.svg" alt="小助手表情">
+  <div id="bubble">接一个成语吧，首字要和「山」一样。</div>
+</div>
+
 <input id="ans" placeholder="接一个成语（首字 = 上一成语尾字）" onkeydown="if(event.key==='Enter')check()">
 <button onclick="check()">提交</button>
 <p id="tip"></p>
 <p id="score">得分：0</p>
 
 <script>
+// 三个状态变量：游戏的「记忆」（与骨架一致，未改）
 let last = "山";
 let score = 0;
-let used = ["愚公移山"];               // 已用过的成语，防重复
+let used = ["愚公移山"];
+
+/* [改动4·逻辑] 情绪标签 → 表情映射表
+   把 W12 的三类标签落到三处反馈分支：答对=鼓励，提示类=讲解，答错=纠错 */
+const FACE = {
+  encourage: "faces/encourage.svg",
+  explain:   "faces/explain.svg",
+  correct:   "faces/correct.svg"
+};
+let degraded = false;   // 图片加载失败只提示一次，避免每回合都刷同一句话
+
+function setFace(kind, text){
+  const img = document.getElementById("face");
+  const bubble = document.getElementById("bubble");
+  img.style.display = "";
+  img.onerror = function(){
+    // [改动5·逻辑] 降级路径（L0）：图片缺失时隐藏图，回退成纯文本气泡，并提示一次
+    img.style.display = "none";
+    bubble.innerText = degraded ? text : text + "（表情图缺失，已降级为文字气泡）";
+    degraded = true;
+  };
+  img.src = FACE[kind];
+  bubble.innerText = text;
+}
+
+/* [改动6·逻辑] 答错时给一个「能用的例子」
+   骨架只提示「首字应为 X」，玩家被卡住只能自己想；这里按尾字查表直接给一个可接成语 */
+const SAMPLE = {
+  "山": "山清水秀", "秀": "秀外慧中", "中": "中庸之道", "道": "道听途说",
+  "说": "说一不二", "二": "二话不说", "成": "成千上万", "万": "万众一心",
+  "心": "心口如一", "一": "一举两得", "得": "得心应手", "手": "手到擒来",
+  "来": "来日方长", "长": "长年累月", "水": "水到渠成", "尽": "尽心尽力",
+  "力": "力大无穷", "穷": "穷山恶水", "上": "上下同心", "同": "同心协力"
+};
+
+function hintFor(ch){
+  const s = SAMPLE[ch];
+  return s ? "比如「" + s + "」" : "想想还有哪个四字成语是以「" + ch + "」开头的";
+}
+
 function check(){
   const w = document.getElementById("ans").value.trim();
   const tip = document.getElementById("tip");
-  if(!w){ tip.innerText = "请输入一个成语"; return; }
-  if(w.length < 4){ tip.innerText = "成语一般为 4 个字，请检查"; return; }
+
+  // 三道关卡：空 → 长度 → 去重（顺序与骨架一致；漏一道就有刷分漏洞）
+  if(!w){
+    tip.innerText = "请输入一个成语";
+    setFace("explain", "还没输入呢，接一个以「" + last + "」开头的四字成语。");
+    return;
+  }
+  if(w.length < 4){
+    tip.innerText = "成语一般为 4 个字，请检查";
+    setFace("explain", "「" + w + "」只有 " + w.length + " 个字，成语一般是四个字，" + hintFor(last) + "。");
+    return;
+  }
   if(used.indexOf(w) >= 0){
     tip.innerText = "这个成语已经用过啦，换一个";
     tip.style.color = "#c62828";
+    setFace("explain", "「" + w + "」这局用过了，换一个，" + hintFor(last) + "。");
     return;
   }
+
   if(w[0] === last){
     score += 10;
     used.push(w);
     tip.innerText = "✓ 接对了！";
     tip.style.color = "#2e7d32";
+    // [改动7·逻辑] 答对分支挂「鼓励」表情，并在气泡里说出尾字，替玩家铺好下一步
+    setFace("encourage", "接得好！「" + w + "」的尾字是「" + w[w.length - 1] + "」，下一个接它。");
     last = w[w.length - 1];
     document.getElementById("box").innerText = w;
     document.getElementById("score").innerText = "得分：" + score;
     document.getElementById("ans").value = "";
   } else {
+    // 答错分支挂「纠错」表情，并把例子直接说出来，而不是只说「首字应为 X」
     tip.innerText = "✗ 首字应为「" + last + "」";
     tip.style.color = "#c62828";
+    setFace("correct", "这个接不上——首字要是「" + last + "」，" + hintFor(last) + "。");
   }
 }
 </script>

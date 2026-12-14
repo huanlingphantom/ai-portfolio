@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 56 56" width="56" height="56" role="img" aria-label="鼓励">
+  <circle cx="28" cy="28" r="24" fill="#FBE3A2" stroke="#8A5A2B" stroke-width="2"/>
+  <path d="M17 24 q4 -5 8 0" fill="none" stroke="#4A3218" stroke-width="2.5" stroke-linecap="round"/>
+  <path d="M31 24 q4 -5 8 0" fill="none" stroke="#4A3218" stroke-width="2.5" stroke-linecap="round"/>
+  <path d="M19 33 q9 9 18 0" fill="none" stroke="#4A3218" stroke-width="2.5" stroke-linecap="round"/>
+  <circle cx="14.5" cy="31" r="3" fill="#F2A9A0" opacity=".7"/>
+  <circle cx="41.5" cy="31" r="3" fill="#F2A9A0" opacity=".7"/>
+</svg>
