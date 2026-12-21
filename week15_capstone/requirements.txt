@@ -1,7 +1,16 @@
-# Capstone v2.0 依赖（W16 上线用；装法见 README）
+# Capstone v2.0 依赖（W15/W16 上线用；装法见 README）
 streamlit>=1.30
 openai>=1.0
 python-dotenv
 requests
+# ④ 朗读诊断（W14 作业 4 三库组合）
 faster-whisper
 av
+pypinyin
+jieba
+# ① 问答 / ② 备课：W7 RAG（本地嵌入走 Ollama）
+chromadb
+langchain-community
+langchain-chroma
+langchain-ollama
+langchain-text-splitters

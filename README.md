@@ -2,7 +2,7 @@
 
 《人工智能在学习环境中的应用与实践》（407P1122）16 周课程的产出仓库。每周一个目录，代码可直接运行；运行记录、验收单、反思一并留档，作为学习过程证据。
 
-当前进度：**W14 · 多模态与语音（图像理解 + 语音转写 + Capstone 启动）**（阶段项目一 v1.0 仍是最新发布版：标签 [`v1.0`](https://github.com/huanlingphantom/ai-portfolio/releases/tag/v1.0) ｜ [Release 说明](https://github.com/huanlingphantom/ai-portfolio/releases/tag/v1.0)）
+当前进度：**W14–W16 · Capstone v2.0 已收官**（`week15_capstone/app.py` 四页签实点跑通，报告与路演脚本已入库；阶段项目一 v1.0 仍是最新发布：标签 [`v1.0`](https://github.com/huanlingphantom/ai-portfolio/releases/tag/v1.0) ｜ [Release 说明](https://github.com/huanlingphantom/ai-portfolio/releases/tag/v1.0)）
 
 ## 目录
 
@@ -22,7 +22,7 @@
 | **`week12_低代码/`** | **W12** | **阶段项目二 · 学科教学智能体（作文批改）：`system_prompt.md`（三段式 + 例句 + 需教师复核 + 情绪标签，平台与代码通用）、`Coze搭建步骤.md`（五步操作清单 + 100 字人设压缩版 + 常见坑）、`测试语料与预期.md`（三篇作文分别触发鼓励/讲解/纠错，含实测记录与核对清单）、`screenshots/`（三张 Coze 实测截图：鼓励 N=1 / 讲解 N=3 / 纠错 N=6）、`选型反思.md`（三维度打分 + 300 字正文 + 停服迁移方案）** |
 | **`week13_小游戏/`** | **W13** | **实验 4：`subject_game.html` 成语接龙（54 行骨架 → 卡片式成语 + 情绪形象 + 答错给例子，7 处改动覆盖结构/样式/逻辑）、`实验4_改动说明.md`（改动表 + 3 轮迭代 + AI 披露）、`_selftest.js`（26 项 DOM stub 自测）、`预习记录.md`（三段定位 + 四条判定 + 第一轮目标）、`faces/`（三张自绘 SVG 表情）** |
 | **`week14_多模态/`** | **W14** | **`multimodal.py`（图像 `deepseek-flash` + 语音本地 `faster-whisper small`）、`multimodal_feature.md`（作业 1 定稿：两次接入 + 学科用途 + 合规边界）、`语音三段链路.md`（作业 2：L0/L1/L2 + M3 服务边界）、`make_pic.py` / `make_speech.py`（自绘图片 + SAPI 合成音频）、两份实测日志；素材 `data/pic1.jpg`、`data/student_speech.mp3`** |
-| **`week15_capstone/`** | **W14→W16** | **Capstone 启动（作业 3）：`Capstone启动_盘点与范围.md`（7 件产出盘点 + v2.0 范围 + 上线方式）、`README.md`（安装 / 启动 / 已知限制草稿）、`requirements.txt`；`app.py` 待最后一节课前补齐** |
+| **`week15_capstone/`** | **W15/W16** | **Capstone v2.0：`app.py`（Streamlit 单页四页签：问答 W8 / 备课 W11 / 多模态 W14 / 朗读诊断 W14 作业 4）、`_selftest_app.py`（AppTest 渲染与 `--live` 实点自检）、`app_实测日志.txt`（四页签真实点击全过）、`项目报告_1000字.md`（含 AI 使用披露）、`路演脚本_5分钟.md`、`README.md`（安装 / 启动 / 已知限制）、`requirements.txt`；`Capstone启动_盘点与范围.md`（作业 3 盘点）** |
 | `data/` | — | 学科语料：等级标准节选（词汇/汉字/语法量化指标）、生词表、课文《愚公移山》 |
 | `weekpath.py` | — | 跨周模块导入 / 数据路径 / `.env` 加载的统一入口 |
 | `setup_check.py` | — | 环境自检（Python / Git / Ollama / 依赖包 / `.env` / 数据 / 网络，零第三方依赖） |
@@ -69,6 +69,11 @@ python week14_多模态/作业4_朗读偏误诊断/pron_diagnose.py             
 python week14_多模态/作业4_朗读偏误诊断/eval_ablation.py             # 31 条受控评测消融
 python week14_多模态/作业4_朗读偏误诊断/eval_ablation.py --selftest   # 评测断言：31 条分类/回填全过
 
+# W15/W16 Capstone v2.0：四页签单页（先 ollama serve + .env 密钥）
+python week15_capstone/_selftest_app.py            # 渲染自检（不点按钮）
+HF_HUB_OFFLINE=1 python week15_capstone/_selftest_app.py --live   # 实点问答/备课/看图/语音/诊断 B、C
+streamlit run week15_capstone/app.py               # 打开 http://localhost:8501
+
 # W9 加分：smolagents 版（先 pip install "smolagents==1.26.0"）
 python week9/smolagents_demo.py
 
@@ -95,6 +100,7 @@ python week3/vocab_tool.py
 - W7–W8：`langchain-community`、`langchain-chroma`、`langchain-ollama`、`langchain-text-splitters`、`chromadb`，以及 `ollama pull nomic-embed-text`（274 MB）
 - W9：`openai`、`python-dotenv`（手写版无额外依赖）；加分选做另需 `smolagents==1.26.0`
 - W14：`faster-whisper`、`av`、`pyttsx3`（另需 `openai`、`python-dotenv`）；Whisper `small` 模型 ~461MB 自动下载到 `models/whisper/`（已忽略不入库）
+- W15/W16 Capstone：`streamlit`、`openai`、`python-dotenv`、`requests`、`faster-whisper`、`av`、`pypinyin`、`jieba`、`chromadb`、`langchain-*`（清单见 `week15_capstone/requirements.txt`）
 - 完整清单见根目录 `requirements.txt`（按周装即可；W8 另有自包含的 `week8/requirements.txt`）。`python setup_check.py` 会告知本周还缺哪个包。
 
 ## 约定

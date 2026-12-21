@@ -1,0 +1,95 @@
+2026-12-21 19:39:57.508 WARNING streamlit.runtime.scriptrunner_utils.script_run_context: Thread 'MainThread': missing ScriptRunContext! This warning can be ignored when running in bare mode.
+C:\Users\huanl\.workbuddy\binaries\python\envs\default\Lib\site-packages\requests\__init__.py:92: RequestsDependencyWarning: Unable to find acceptable character detection dependency (chardet or charset_normalizer).
+  warnings.warn(
+C:\Users\huanl\.workbuddy\binaries\python\envs\default\Lib\site-packages\jieba\__init__.py:44: SyntaxWarning: invalid escape sequence '\.'
+  re_han_default = re.compile("([\u4E00-\u9FD5a-zA-Z0-9+#&\._%\-]+)", re.U)
+C:\Users\huanl\.workbuddy\binaries\python\envs\default\Lib\site-packages\jieba\__init__.py:46: SyntaxWarning: invalid escape sequence '\s'
+  re_skip_default = re.compile("(\r\n|\s)", re.U)
+Building prefix dict from the default dictionary ...
+Loading model from cache C:\Users\huanl\AppData\Local\Temp\jieba.cache
+Loading model cost 0.861 seconds.
+Prefix dict has been built successfully.
+== 渲染检查
+tabs: ['① 问答（W8）', '② 备课（W11）', '③ 多模态（W14）', '④ 朗读诊断（W14 作业 4）']
+  [render] exception=0 error=0 warning=0
+widgets: buttons=['qa_btn', 'plan_btn', 'mm_pic_btn', 'mm_asr_btn', 'diag_btn'] selectbox=['diag_case'] text_area=['diag_target']
+== ① 问答
+[耗时/费用] 实际引擎=api 模型=deepseek-chat 用时 1.64s 输出 128 tokens 费用 0.001217 元
+  [qa] exception=0 error=0 warning=0
+  QA 输出（节选）:
+根据资料，中等阶段（完成中等阶段的学习）应掌握：
+
+- **词语**：5456 个（新增 3211 个）
+- **汉字**：1800 个（新增 900 个）
+- **语法点**：424 个（新增 214 个）
+
+资料 [1] 的量化指标总表也显示，四级累计词汇 3245、五级累计 4316、六级累计 5456；汉字累计到六级为 1800；语法点累计到六级为 424，与 [3] 的总体描述一致。
+
+出处：[3]
+== ② 备课
+  [plan] exception=0 error=0 warning=0
+  备课输出（节选）:
+【定教学要点：梳理《愚公移山》的文言字词与句式（如“惩山北之塞”“何苦而不平”等）、寓言叙事结构（移山起因—过程—结果—寓意）、对比与衬托手法（愚公与智叟、子孙与遗男、山之高与人之老）、愚公精神的内涵与当代理解，以及寓言“愚公不愚、智叟不智”的思辨角度。】
+## 《愚公移山》教学设计要点
+
+### 一、文言字词与句式梳理
+
+**重点实词**
+- **惩**山北之塞：苦于。“惩”在此处表心理上的困苦，非“惩罚”义。
+- 出入之**迂**：曲折、绕远。
+- **毕**力平险：尽全力。“毕”为副词，全、尽。
+- **曾**不能损魁父之丘：连……都……。副词，加强否定语气。
+- **如**太行、王屋**何**：把……怎么样。“如……何”为固定句式。
+- **且焉置**土石：况且把土石放到哪里去。“焉”为疑问代词，哪里；“置”后省略介词“于”。
+- **荷**担者三夫：肩负、扛。
+- **始龀**：刚换牙，约七八岁。
+- **寒暑易节，始一反焉**：冬夏换季，才往返一次。“易”为更替；“反”通“返”。
+- **甚矣，汝之不惠**：你太不聪明了。“惠”通“慧”，聪明。此句为主谓倒装句，正常语序为“
+== ③ 看图写话
+  [pic] exception=0 error=0 warning=0
+  看图输出（节选）:
+### 国际中文“看图写话”练习题
+
+**题目：开心的放风筝**
+
+**要求：**
+请仔细观察图片，以**《放风筝》**为题，写一段通顺的话（初级水平 50 字左右，中级水平 80–100 字左右）。
+**提示词：** 晴天、太阳、白云、草地、树、小女孩、穿、风筝、放、开心
+**写话提示：** 图中是什么天气？谁在什么地方做什么？她的心情怎么样？
+
+---
+
+### 评分要点（满分 10 分）
+
+1. **内容完整准确（4 分）**
+   能准确描述图片的基本要素：晴天、太阳、白云、草地、树、穿红裙子的小女孩、放风筝、开心等；不出现与图意不符的具体偏差。
+2. **语言通顺、用词恰当（3 分）**
+   句子通顺，能正确使用提示词及“在……上”“穿着”“一边……一边……”等基本结构；词语搭配较自然，错别字和明显语病较少。
+3. **条理清楚、卷面整洁（3 分）**
+   有标题，能按“天气
+== ③ 语音转写 + 点评
+  [asr] exception=0 error=0 warning=0
+  语音输出（节选）:
+**转写文本**
+
+大家好,今天我想说说我的周末。上个周末,我和朋友一起去公园玩。天气很好,我们骑自行车去的。公园里有很多人,我们先吃了午饭,然后坐在湖边看了一会儿鱼。虽然那天有点儿累,但是我很高兴。 | **流利度点评**
+
+这段转写文本的口语流利度整体较好，以下是按口语流利度框架的点评：
+
+**总体印象：**
+这是一段结构完整、表达清晰的独白，内容连贯，语法基本正确，适合初级到中级口语学习者水平。整体流利度较好，但在自然度和衔接手段上还有提升空间。
+
+**1. 流利性与连贯性（Fluency & Coherence）：**
+- 优点：话题围绕“周末活动”展开，时间线清晰（天气→出行方式→到达后活
+== ④ 朗读诊断 B（声调偏误）
+  [diag_B] exception=0 error=0 warning=0
+  诊断表: [{'级别': '待核', '类别': '声调差异', '原文': '银', '识别': '印', '说明': '银（yín，声母 y / 韵母 in / 调 2） → 印（yìn，声母 y / 韵母 in / 调 4）；声母韵母相同，仅声调不同；可能是发音偏误，也可能是 ASR 误识，需人耳复核'}]
+  文本: **ASR 文本**：我昨天去印行办了事情。（2.16 s） | 逐字比对：原文 10 字 / 识别 10 字 / 一致 9 字；ASR 同音回填 0 处；待核 1 处（漏读 0、增读 0） | 流利度：语音 2.18 s / 10 字 / 语速 275.2 字每分钟；停顿 0 处 | **教学建议**
+
+1. 「银行」的「银」读第二声，注意不要读成第四声的「印」。
+2. 朗读时适当放慢语速，在「昨天」后稍作停顿，让字音更清楚。
+== ④ 朗读诊断 C（漏读 + 同音回填）
+  [diag_C] exception=0 error=0 warning=0
+  诊断表: [{'级别': '待核', '类别': '漏读', '原文': '很', '识别': '—', '说明': '原文「很」在识别文本中没有对应字（连续漏读「很好」）'}, {'级别': '待核', '类别': '漏读', '原文': '好', '识别': '—', '说明': '原文「好」在识别文本中没有对应字'}, {'级别': '信息', '类别': 'ASR同音误写（词典回填）', '原文': '筝', '识别': '箏', '说明': '「放风箏」不成词、「放风筝」是主词典词，逐字同音 → 按目标词回填，不计发音偏误'}]
+  文本: **ASR 文本**：今天天气,我们去公园放风箏。（2.23 s） | 逐字比对：原文 14 字 / 识别 12 字 / 一致 11 字；ASR 同音回填 1 处；待核 2 处（漏读 2、增读 0） | 流利度：语音 3.20 s / 12 字 / 语速 225.0 字每分钟；停顿 1 处：「气」后 0.40 秒
+selftest ok: 四页签真实点击全过（问答/备课/看图/语音/诊断B/诊断C）
