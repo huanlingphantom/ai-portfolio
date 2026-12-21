@@ -1,0 +1,7 @@
+# Capstone v2.0 依赖（W16 上线用；装法见 README）
+streamlit>=1.30
+openai>=1.0
+python-dotenv
+requests
+faster-whisper
+av

@@ -11,6 +11,9 @@ venv/
 chroma_db/
 chroma_db_all/
 .DS_Store
+# W14 本地 ASR 模型缓存（faster-whisper small ~600MB，跑 make/运行脚本自动下载）
+/models/
+/week14_多模态/_voice_tmp/
 
 # W3 运行产物：仓库根目录生成的那份不入库（week3/ 下的留档版本除外）
 /练习.txt
