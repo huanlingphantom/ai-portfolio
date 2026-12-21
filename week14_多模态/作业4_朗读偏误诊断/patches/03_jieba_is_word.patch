@@ -1,0 +1,20 @@
+--- a/jieba/__init__.py
++++ b/jieba/__init__.py
+@@ -522,6 +522,17 @@
+ # global functions
+ 
+ get_FREQ = lambda k, d=None: dt.FREQ.get(k, d)
++
++
++def is_word(word):
++    """word 是否为主词典（dict.txt）中登记的词。
++
++    本项目新增：朗读偏误诊断里用来区分「学生读错」与「ASR 同音误写」——
++    例如目标词「画龙点睛」在词典中、识别串「话龙点睛」不在，则后者更可能
++    是识别器的同音替换，而不是学生读错了音。
++    """
++    dt.check_initialized()
++    return dt.FREQ.get(word, 0) > 0
+ add_word = dt.add_word
+ calc = dt.calc
+ cut = dt.cut

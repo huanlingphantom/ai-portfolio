@@ -1,0 +1,75 @@
+--- a/pypinyin/core.py
++++ b/pypinyin/core.py
+@@ -386,3 +386,51 @@
+         tone_sandhi=tone_sandhi))
+     return _pinyin.lazy_pinyin(
+         hans, style=style, errors=errors, strict=strict)
++
++
++def align_pinyin(hans, style=Style.TONE, errors='default', strict=True,
++                 **kwargs):
++    """逐字返回拼音与声韵调结构（本项目新增，供朗读偏误比对）。
++
++    返回值：list[dict]，每个元素对应输入文本的一个字符：
++        char     原字符
++        pinyin   带调拼音（非汉字为原字符）
++        initial  声母（非汉字为 None）
++        final    韵母（非汉字为 None）
++        tone     声调 1-5（轻声 5，非汉字为 None）
++        is_han   是否汉字
++    词组多音字仍由 pinyin() 的短语词典决定，因此必须整句调用而不是逐字调用。
++    """
++    from pypinyin.style._utils import get_finals, get_initials
++
++    tone_items = pinyin(hans, style=Style.TONE, errors=errors,
++                        strict=strict, **kwargs)
++    digit_items = pinyin(hans, style=Style.TONE3, errors=errors,
++                         strict=strict, neutral_tone_with_five=True, **kwargs)
++
++    aligned = []
++    pos = 0
++    for item, digit_item in zip(tone_items, digit_items):
++        py = item[0]
++        dpy = digit_item[0]
++        if pos < len(hans) and '\u4e00' <= hans[pos] <= '\u9fff':
++            tone = int(dpy[-1]) if dpy[-1:].isdigit() else None
++            syl = dpy[:-1] if tone is not None else dpy
++            aligned.append({
++                'char': hans[pos],
++                'pinyin': py,
++                'initial': get_initials(syl, strict=False),
++                'final': get_finals(syl, strict=False),
++                'tone': tone,
++                'is_han': True,
++            })
++            pos += 1
++        else:
++            # pypinyin 会把连续的非汉字合并成一项，这里按字符拆回逐字
++            for ch in py:
++                aligned.append({
++                    'char': ch, 'pinyin': ch, 'initial': None,
++                    'final': None, 'tone': None, 'is_han': False,
++                })
++            pos += len(py)
++    return aligned
+--- a/pypinyin/__init__.py
++++ b/pypinyin/__init__.py
+@@ -24,7 +24,8 @@
+     STYLE_CYRILLIC_FIRST, CYRILLIC_FIRST
+ )
+ from pypinyin.core import (     # noqa
+-    pinyin, lazy_pinyin, slug, load_single_dict, load_phrases_dict
++    pinyin, lazy_pinyin, slug, align_pinyin,
++    load_single_dict, load_phrases_dict
+ )
+ 
+ __title__ = 'pypinyin'
+@@ -33,7 +34,7 @@
+ __license__ = 'MIT'
+ __copyright__ = 'Copyright (c) 2016 mozillazg, 闲耘'
+ __all__ = [
+-    'pinyin', 'lazy_pinyin', 'slug',
++    'pinyin', 'lazy_pinyin', 'slug', 'align_pinyin',
+     'load_single_dict', 'load_phrases_dict',
+     'Style',
+     'STYLE_NORMAL', 'NORMAL',

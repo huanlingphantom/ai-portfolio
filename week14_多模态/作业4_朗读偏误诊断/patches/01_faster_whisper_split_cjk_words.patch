@@ -1,0 +1,65 @@
+--- a/faster_whisper/transcribe.py
++++ b/faster_whisper/transcribe.py
+@@ -42,6 +42,42 @@
+             2,
+         )
+         return asdict(self)
++
++
++_CJK_PUNCTUATIONS = set("，。！？；：、,.!?;: “”‘’（）()《》〈〉…—·\"'")
++
++
++def split_cjk_words(words):
++    """把含多个汉字的 Word 按字均分时间轴，标点与空白不单独成字。
++
++    上游开启 word_timestamps=True 后，中文粒度并不统一：有的词整块给出
++    （如「今天」），有的被拆成单字（如「公」「园」），还有的词把标点粘在
++    末尾（如「事情。」）。朗读偏误诊断需要逐字时间戳，故新增本函数。
++    返回新的 Word 列表，不修改入参。
++    """
++    out = []
++    for w in words:
++        chars = [c for c in w.word
++                 if c not in _CJK_PUNCTUATIONS and not c.isspace()]
++        if not chars:
++            continue
++        if len(chars) == 1:
++            out.append(
++                Word(start=w.start, end=w.end, word=chars[0],
++                     probability=w.probability)
++            )
++            continue
++        step = (w.end - w.start) / len(chars)
++        for i, c in enumerate(chars):
++            out.append(
++                Word(
++                    start=round(w.start + i * step, 3),
++                    end=round(w.start + (i + 1) * step, 3),
++                    word=c,
++                    probability=w.probability,
++                )
++            )
++    return out
+ 
+ 
+ @dataclass
+--- a/faster_whisper/__init__.py
++++ b/faster_whisper/__init__.py
+@@ -1,5 +1,9 @@
+ from faster_whisper.audio import decode_audio
+-from faster_whisper.transcribe import BatchedInferencePipeline, WhisperModel
++from faster_whisper.transcribe import (
++    BatchedInferencePipeline,
++    WhisperModel,
++    split_cjk_words,
++)
+ from faster_whisper.utils import available_models, download_model, format_timestamp
+ from faster_whisper.version import __version__
+ 
+@@ -10,5 +14,6 @@
+     "BatchedInferencePipeline",
+     "download_model",
+     "format_timestamp",
++    "split_cjk_words",
+     "__version__",
+ ]

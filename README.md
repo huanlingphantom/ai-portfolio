@@ -62,6 +62,11 @@ python week14_多模态/make_speech.py    # SAPI 合成 → data/student_speech.
 python week14_多模态/multimodal.py     # 看图写话出题 + 语音转写 + 流利度点评
 python week14_多模态/voice_three_stage.py   # L0 能说 / L1 能听 / L2 模拟打断
 
+# W14 作业 4：朗读偏误诊断（faster-whisper + pypinyin + jieba 三库组合，先打源码补丁）
+python week14_多模态/作业4_朗读偏误诊断/patches/apply_patches.py   # 幂等；最后打印 verify ok
+python week14_多模态/作业4_朗读偏误诊断/pron_diagnose.py --selftest   # 4 组逻辑断言
+python week14_多模态/作业4_朗读偏误诊断/pron_diagnose.py              # 三条演示音频（--no-llm 可离线）
+
 # W9 加分：smolagents 版（先 pip install "smolagents==1.26.0"）
 python week9/smolagents_demo.py
 

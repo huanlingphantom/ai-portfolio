@@ -11,3 +11,9 @@ langchain-ollama
 chromadb
 mcp[cli]
 streamlit
+# W14 作业 4 朗读偏误诊断（三库组合）
+faster-whisper
+av
+pyttsx3
+pypinyin
+jieba
