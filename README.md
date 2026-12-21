@@ -66,6 +66,8 @@ python week14_多模态/voice_three_stage.py   # L0 能说 / L1 能听 / L2 模�
 python week14_多模态/作业4_朗读偏误诊断/patches/apply_patches.py   # 幂等；最后打印 verify ok
 python week14_多模态/作业4_朗读偏误诊断/pron_diagnose.py --selftest   # 4 组逻辑断言
 python week14_多模态/作业4_朗读偏误诊断/pron_diagnose.py              # 三条演示音频（--no-llm 可离线）
+python week14_多模态/作业4_朗读偏误诊断/eval_ablation.py             # 31 条受控评测消融
+python week14_多模态/作业4_朗读偏误诊断/eval_ablation.py --selftest   # 评测断言：31 条分类/回填全过
 
 # W9 加分：smolagents 版（先 pip install "smolagents==1.26.0"）
 python week9/smolagents_demo.py

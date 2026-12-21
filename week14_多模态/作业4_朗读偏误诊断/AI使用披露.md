@@ -43,6 +43,9 @@
 3. **素材口径**：三条测试音频必须是自编文本 + 合成音，不用真实学生录音；真实使用时先脱敏 / 授权。
 4. **不虚报加分**：Capstone `app.py` 尚未建，所以只主张 11.5 的 +1（组合使用）与 +3（组合创新），
    **不主张 +5**（见 `改造说明.md` 第 7 节与 `改动对照.md` 第 4 节）。
+5. **补强方向**：要求「更有创新点」后，先试 F0 声学证据；AI 写了两版 YIN 探针，实测一声 / 二声
+   平均斜率符号与调值预期相反（逐字时间戳误差 50–150 ms、TTS 调值不严格），**F0 探针放弃、不入库**；
+   改做 31 条受控评测消融，数字见 `评测日志_消融.txt`。不把测不稳的数字写进结果。
 
 ## 4. 我验了什么（可复现）
 
@@ -51,6 +54,8 @@ python patches/apply_patches.py --check       # 5 行 [已打]
 python patches/apply_patches.py               # verify ok: yín True
 python pron_diagnose.py --selftest            # selftest ok: 4 组断言全过
 python pron_diagnose.py                       # 三条 demo，输出见 实验日志_朗读偏误诊断.txt
+python eval_ablation.py --selftest            # selftest ok: 31 条分类/回填全部符合预期
+python eval_ablation.py                       # 31/31 分类正确，输出见 评测日志_消融.txt
 ```
 
 - 三条演示音频实际解码 → 本地 Whisper → 三库组合判定 → DeepSeek 建议，整条链路实际跑通（日志为证）。

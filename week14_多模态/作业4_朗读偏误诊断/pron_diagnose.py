@@ -163,8 +163,12 @@ def _try_homophone_fix(ti, tchars, hchars, t2h, word_spans):
     return None
 
 
-def diagnose_text(target, asr_text):
-    """对比目标文本与 ASR 文本，返回结构化诊断结果（不含音频）。"""
+def diagnose_text(target, asr_text, fix_homophones=True):
+    """对比目标文本与 ASR 文本，返回结构化诊断结果（不含音频）。
+
+    fix_homophones=False 时关闭 jieba 词典同音回填（评测消融用），
+    同音异形一律留作「待核」。
+    """
     tchars, hchars = han_seq(target), han_seq(asr_text)
     t_han = "".join(c["char"] for c in tchars)
     h_han = "".join(c["char"] for c in hchars)
@@ -203,8 +207,9 @@ def diagnose_text(target, asr_text):
                     "heard_char": h["char"], "kind": kind, "detail": detail,
                 }
                 if kind == "同音异形":
-                    fix = _try_homophone_fix(ti, tchars, hchars, t2h,
-                                             word_spans)
+                    fix = (_try_homophone_fix(ti, tchars, hchars, t2h,
+                                              word_spans)
+                           if fix_homophones else None)
                     if fix:
                         word, heard = fix
                         item.update(level="信息",
