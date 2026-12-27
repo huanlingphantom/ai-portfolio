@@ -106,10 +106,12 @@ python make_demo_audio.py              # 可选：重造三条音频
    会明显变慢，且长音频 `word_timestamps` 更易抖动。适合课后逐句跑，不适合实时课堂。
 5. **演示音频是 SAPI 合成音**（Windows 自带中文语音），文本自编；不含任何真实学生录音。
    真实使用时必须按课程红线先脱敏 / 取得授权。
-6. **没有接入 Capstone `app.py`**：`week15_capstone/app.py` 尚未建，所以 11.5 只主张
-   「组合使用（+1）」与「组合 + 创新（+3）」，暂不主张「带进 Capstone（+5）」。
-   接入方式已想好：在 Capstone 加「口语诊断」页签，直接调 `pron_diagnose.diagnose_text()`
-   与 `asr_with_words()`；待补齐 `app.py` 后再补演示。
+6. **已接入 Capstone（2026-12-21 更新）**：`week15_capstone/app.py` 已有「④ 朗读诊断（W14 作业 4）」
+   页签，直接调 `pron_diagnose.asr_with_words()` / `diagnose_text()`（可选 `llm_feedback()`）；
+   实测证据见 `week15_capstone/app_实测日志.txt` 与 `week15_capstone/screenshots/04a_朗读诊断_B声调.png`。
+   因此 11.5 主张「组合使用（+1）」「组合 + 创新（+3）」「带进 Capstone（+5）」。作业 4 的
+   补强版本入库时（2026-12-21 白天）Capstone 尚未建，当时文档只主张 +1 / +3；当日晚 Capstone v2.0
+   落成并接入本链路，口径以本条为准。
 7. **依赖已改过的 site-packages**：换机器 / 重装库后要重跑 `patches/apply_patches.py`；
    改动以 `.patch` 文件为准（见 `改动对照.md`）。
 8. **F0 声学证据尝试过、未采用**：写过 YIN 基频探针（逐字 F0 半音斜率），想为「声调差异」

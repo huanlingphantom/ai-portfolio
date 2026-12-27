@@ -12,8 +12,8 @@
 运行：
     streamlit run week15_capstone/app.py
 依赖见 week15_capstone/requirements.txt；密钥读根目录 .env 的 DEEPSEEK_API_KEY。
-隐私：音频 / 图片只在本机处理，发往 DeepSeek 的只有文本或图片请求；
-      ASR 走本地 models/whisper/（已 .gitignore），不上传音频。
+隐私：音频只在本机转写（Whisper），不上传；发往 DeepSeek 的只有文本请求（问答/备课/点评）
+      与图片请求（看图写话，演示图为自绘）；ASR 走本地 models/whisper/（已 .gitignore）。
 """
 import contextlib
 import io
@@ -66,7 +66,7 @@ with st.sidebar:
     st.write("ASR：本地 faster-whisper small（CPU int8）")
     st.write("问答 RAG：本地 Ollama nomic-embed-text")
     st.divider()
-    st.caption("素材仅在本机处理；演示素材为自绘简笔画 + SAPI 合成音频，不含真实学生数据。")
+    st.caption("音频只在本机转写、不上传；发往 DeepSeek 的只有文本/图片请求；演示素材为自绘简笔画 + SAPI 合成音频，不含真实学生数据。")
 
 t_qa, t_plan, t_mm, t_diag = st.tabs(
     ["① 问答（W8）", "② 备课（W11）", "③ 多模态（W14）", "④ 朗读诊断（W14 作业 4）"])

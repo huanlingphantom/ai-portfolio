@@ -82,5 +82,6 @@ HF_HUB_OFFLINE=1 python week15_capstone/_selftest_app.py --live
 
 - `项目报告_1000字.md`：问题 / 方案 / 证据 / 局限 / 收获 / AI 使用披露
 - `路演脚本_5分钟.md`：5 分钟逐段时间轴与台词、备用方案、预期提问
+- `demo_video/`：自动录屏成片、旁白稿、录制日志；录制脚本 `make_demo_video.py`
 - `Capstone启动_盘点与范围.md`：W14 作业 3 的作品清单与 v2.0 范围
 - `week14_多模态/作业4_朗读偏误诊断/README.md`：组合链路与 31 条消融评测细节
