@@ -192,6 +192,20 @@ with t_diag:
                          % (c["target_chars"], c["asr_chars"], c["same"],
                             c["asr_homophone_fixes"], c["candidates"],
                             c["missed"], c["extra"]))
+                # W13「形象」复用：待核 0 处用「正确/鼓励」表情，有待核用「讲解」表情
+                # （自绘 SVG，只做人读提示，不改变判定与分数）
+                face = "correct.svg" if c["candidates"] == 0 else "explain.svg"
+                face_path = os.path.join(ROOT, "week13_小游戏", "faces", face)
+                if os.path.exists(face_path):
+                    with open(face_path, encoding="utf-8") as fh:
+                        face_svg = fh.read()
+                    hint = ("逐字一致（0 处待核）" if c["candidates"] == 0
+                            else "有 %d 处待核，请人耳复核" % c["candidates"])
+                    st.markdown(
+                        "<div style='display:flex;align-items:center;gap:8px'>%s"
+                        "<span style='font-size:0.9em'>W13 表情复用：%s</span></div>"
+                        % (face_svg, hint),
+                        unsafe_allow_html=True)
                 if rep["issues"]:
                     rows = [{
                         "级别": x["level"], "类别": x["kind"],

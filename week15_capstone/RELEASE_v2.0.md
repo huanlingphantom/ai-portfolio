@@ -24,7 +24,8 @@
 ## 用法
 
     ollama serve
-    streamlit run week15_capstone/app.py     # 浏览器打开 http://localhost:8501
+    streamlit run app.py                     # 仓库根薄入口（等价于下一条），http://localhost:8501
+    streamlit run week15_capstone/app.py
     python week15_capstone/_selftest_app.py --live   # 可选：四页签实点自检
 
 ## 验收证据（均可复跑）
@@ -32,7 +33,7 @@
 - 四页签真实点击全过：`week15_capstone/app_实测日志.txt`、`week15_capstone/screenshots/`（6 张）
 - 演示视频与旁白稿：`week15_capstone/demo_video/`（成片、`旁白稿.md`、`录制日志.txt`）；录制脚本 `week15_capstone/make_demo_video.py`
 - 朗读诊断受控消融 31/31：`week14_多模态/作业4_朗读偏误诊断/eval_ablation.py`；三处库补丁 `patches/apply_patches.py`
-- 项目报告：`week15_capstone/项目报告_1000字.md`；路演脚本：`week15_capstone/路演脚本_5分钟.md`
+- 项目报告：`week15_capstone/项目报告_1000字.md`；路演：`week15_capstone/路演_现场3分钟.md`、`路演脚本_5分钟.md`
 
 ## 已知限制
 
