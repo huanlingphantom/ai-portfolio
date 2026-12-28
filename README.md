@@ -2,7 +2,7 @@
 
 《人工智能在学习环境中的应用与实践》（407P1122）16 周课程的产出仓库。每周一个目录，代码可直接运行；运行记录、验收单、反思一并留档，作为学习过程证据。
 
-当前进度：**W14–W16 · Capstone v2.0 已收官**（`week15_capstone/app.py` 四页签实点跑通，报告与路演脚本已入库；阶段项目一 v1.0 仍是最新发布：标签 [`v1.0`](https://github.com/huanlingphantom/ai-portfolio/releases/tag/v1.0) ｜ [Release 说明](https://github.com/huanlingphantom/ai-portfolio/releases/tag/v1.0)）
+当前进度：**W14–W16 · Capstone v2.0 已收官并发布**（`week15_capstone/app.py` 四页签实点跑通，报告、路演脚本与 5 分钟演示视频已入库；最新发布 [**`v2.0`**](https://github.com/huanlingphantom/ai-portfolio/releases/tag/v2.0) ｜ 阶段项目一 [`v1.0`](https://github.com/huanlingphantom/ai-portfolio/releases/tag/v1.0)）
 
 ## 目录
 

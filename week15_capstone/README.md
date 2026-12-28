@@ -67,6 +67,14 @@ HF_HUB_OFFLINE=1 python week15_capstone/_selftest_app.py --live
 | `03b_多模态_语音转写点评.png` | 语音转写文本 + 流利度框架点评 |
 | `04a_朗读诊断_B声调.png` | 诊断 B：`银 yín → 印 yìn`，待核（声调差异），语速 275.2 字/分 |
 
+## 发布：`v2.0`（annotated tag + GitHub Release）
+
+- 标签 `v2.0`（annotated）打在收官提交上，与阶段项目一 `v1.0`（`f54d9f1`，W8）一前一后；
+  Release：<https://github.com/huanlingphantom/ai-portfolio/releases/tag/v2.0>，正文见 `RELEASE_v2.0.md`
+  （功能 / 安装 / 用法 / 验收证据 / 已知限制五段，与 `v1.0` 的 Release 同构）。
+- 补打原因：Capstone 收官时只推了提交，未像 `v1.0` 那样打 tag 与发 Release，评分反馈「缺少 tag 2.0」。
+- 拉取标签：`git fetch --tags`，核对 `git ls-remote --tags origin` 应同时有 `v1.0` 与 `v2.0`。
+
 ## 已知限制
 
 1. **DeepSeek 不接收音频**：语音链路只能本地 `faster-whisper small`（CPU int8，约 0.3× 实时，
@@ -83,5 +91,6 @@ HF_HUB_OFFLINE=1 python week15_capstone/_selftest_app.py --live
 - `项目报告_1000字.md`：问题 / 方案 / 证据 / 局限 / 收获 / AI 使用披露
 - `路演脚本_5分钟.md`：5 分钟逐段时间轴与台词、备用方案、预期提问
 - `demo_video/`：自动录屏成片、旁白稿、录制日志；录制脚本 `make_demo_video.py`
+- `RELEASE_v2.0.md`：GitHub Release `v2.0` 正文（功能 / 安装 / 用法 / 验收证据 / 已知限制）
 - `Capstone启动_盘点与范围.md`：W14 作业 3 的作品清单与 v2.0 范围
 - `week14_多模态/作业4_朗读偏误诊断/README.md`：组合链路与 31 条消融评测细节
